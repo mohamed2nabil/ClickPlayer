@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Pixel Player</title>
+  <link rel="icon" href="icon_taskBar.png">
+  <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="player-shell">
+    <div class="loading" id="loading">
+      <img src="loding.png" alt="Loading">
+    </div>
+    <div class="error-container" id="errorContainer" style="display: none;">
+      <div class="error-box">
+        <div class="error-icon">⚠️</div>
+        <div class="error-title">تنبيه أمني / خطأ في التشغيل</div>
+        <div class="error-message" id="errorMessage"></div>
+        <button class="error-close-btn" id="errorCloseBtn" onclick="closeApp()">إغلاق التطبيق</button>
+      </div>
+    </div>
+    <div class="brand" aria-hidden="true">
+      <img src="logo.png" alt="">
+      <span>ClickPlayer</span>
+    </div>
+    <div class="student-watermark" id="studentWatermark"></div>
+    <div class="seek-feedback seek-left" id="seekLeft">
+      <svg viewBox="0 0 24 24">
+        <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z" fill="currentColor" />
+      </svg>
+      <span>-10s</span>
+    </div>
+    <div class="seek-feedback seek-right" id="seekRight">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z" fill="currentColor" />
+      </svg>
+      <span>+10s</span>
+    </div>
+    <video id="player"></video>
+    <audio id="audioTrack"></audio>
+    <div class="iframe-container" id="iframeContainer"></div>
+    <div class="pdf-container" id="pdfContainer">
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

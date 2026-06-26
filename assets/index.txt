@@ -1,0 +1,26 @@
+{
+    "errorId": "Success",
+    "title": "Click Pixel Player",
+    "videos": {
+        "items": [
+            {
+                "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                "quality": "1080p",
+                "extension": "mp4",
+                "hasAudio": true
+            },
+            {
+                "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+                "quality": "720p",
+                "extension": "mp4",
+                "hasAudio": true
+            },
+            {
+                "url": "https://www.w3schools.com/html/mov_bbb.mp4",
+                "quality": "360p",
+                "extension": "mp4",
+                "hasAudio": true
+            }
+        ]
+    }
+}

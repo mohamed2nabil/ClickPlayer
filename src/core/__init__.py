@@ -1,0 +1,1 @@
+"""ClickPlayer Secure Video Player — core modules package."""

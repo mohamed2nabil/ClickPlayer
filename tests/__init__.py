@@ -1,0 +1,1 @@
+"""Tests package for ClickPlayer Secure Video Player."""

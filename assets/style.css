@@ -1,0 +1,297 @@
+:root {
+  color-scheme: dark;
+  --plyr-color-main: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: #09090b;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.player-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
+
+.brand {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgb(9 9 11 / 70%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.brand span {
+  color: #f4f4f5;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  transition: opacity 220ms ease, visibility 220ms ease;
+  text-align: center;
+}
+
+.loading img {
+  width: 105vw;
+  max-width: 1400px;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  margin-bottom: 30px;
+  transition: transform 220ms ease, width 220ms ease, max-height 220ms ease;
+  transform-origin: center center;
+  transform: scale(1);
+}
+
+.loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.student-watermark {
+  position: absolute;
+  z-index: 200;
+  padding: 7px 14px;
+  /* تقليل الشفافية وإلغاء الخلفية لجعلها مندمجة مع الفيديو ويصعب اصطيادها */
+  color: rgba(255, 255, 255, 0.4); 
+  background: transparent; 
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none; /* لعدم إعاقة النقر على الفيديو */
+  display: none;
+  white-space: nowrap;
+  
+  /* سرعة الحركة ونعومتها - تتحرك كل 4 ثواني */
+  transition: top 4s linear, left 4s linear; 
+}
+
+@media (max-width: 720px) {
+  .student-watermark { font-size: 13px; }
+}
+
+.loading.is-hidden ~ .student-watermark { display: block; }
+
+.loading:not(.is-hidden) ~ .plyr .plyr__controls,
+.loading:not(.is-hidden) ~ .plyr .plyr__control--overlaid {
+  display: none !important;
+}
+
+.seek-feedback {
+  position: absolute;
+  top: 50%;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  transform: translateY(-50%) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  background: rgb(0 0 0 / 55%);
+  padding: 16px 24px;
+  border-radius: 50%;
+}
+
+.seek-feedback.show {
+  transform: translateY(-50%) scale(1.1);
+  opacity: 1;
+}
+
+.seek-left { left: 15%; }
+.seek-right { right: 15%; }
+
+.seek-feedback svg { width: 36px; height: 36px; }
+.seek-feedback span { font-size: 14px; font-weight: 700; }
+
+.player-shell:fullscreen .loading img,
+.player-shell:-webkit-full-screen .loading img,
+.player-shell:-moz-full-screen .loading img,
+.player-shell.is-fullscreen .loading img {
+  transform: scale(1.4);
+}
+
+.error-container {
+  position: absolute;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  background: transparent;
+  padding: 50px 40px;
+  text-align: center;
+  direction: rtl;
+  pointer-events: none;
+}
+
+.error-box {
+  max-width: 480px;
+  width: 100%;
+  background: rgba(24, 24, 27, 0.95);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: fadeInError 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+@keyframes fadeInError {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.error-icon {
+  font-size: 48px;
+  color: #ef4444;
+  line-height: 1;
+  margin-bottom: 8px;
+  animation: pulseError 2s infinite;
+}
+
+@keyframes pulseError {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.error-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.error-message {
+  font-size: 15px;
+  color: #a1a1aa;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+
+.error-close-btn {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2), 0 2px 4px -1px rgba(239, 68, 68, 0.10);
+}
+
+.error-close-btn:hover { background: #dc2626; }
+.error-close-btn:active { transform: scale(0.97); }
+
+.iframe-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  background: #000;
+}
+
+.iframe-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #000;
+}
+
+.pdf-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  background: #1a1a2e;
+  flex-direction: column;
+}
+
+.pdf-container iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
+
+
+/* Force Plyr player container and video wrapper to take 100% of the player shell */
+.plyr {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100vh !important;
+}
+
+.plyr__video-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  background: #000 !important;
+}
+
+/* Prevent video from expanding beyond viewport and pushing controls off-screen */
+.plyr video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}

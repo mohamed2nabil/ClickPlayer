@@ -1,0 +1,29 @@
+# Virtual Environments (البيئة الوهمية)
+.venv/
+ve/
+env/
+venv/
+
+# Secrets & Environment Variables (المتغيرات السرية)
+.env
+
+# Build & Distribution (ملفات التجميع والـ EXE)
+build/
+dist/
+build_temp_*/
+*.spec
+nuitka-crash-report.xml
+
+# Python Caches (ملفات الكاش المؤقتة للبايثون)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE & Editor files (ملفات بيئة التطوير)
+.vscode/
+
+# Logs & Temporary Files (ملفات السجلات المؤقتة)
+*.log
+run.log
+scratch/
